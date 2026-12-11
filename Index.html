@@ -1,0 +1,1107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d40">
+
+<title>Tunmise Solar™ Empire | Light Up Your World</title>
+<meta name="description" content="Premium solar energy solutions, installations, inverters, batteries and maintenance.">
+
+<style>
+:root {
+  --navy:#071d40;
+  --navy2:#102d56;
+  --gold:#e9b83f;
+  --white:#fff;
+  --light:#f5f7fa;
+  --text:#29384e;
+  --muted:#748094;
+  --sidebar:#100f15;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.7}
+body.menu-open{overflow:hidden}
+a{text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* LOGO */
+
+.logo-image{
+  object-fit:contain;
+  background:white;
+  border-radius:6px;
+  padding:4px;
+}
+
+.header-logo{width:175px;height:65px}
+.sidebar-logo{width:180px;max-height:110px}
+.footer-logo{width:185px;max-height:100px}
+
+/* HEADER */
+
+header{
+  height:85px;
+  background:var(--navy);
+  padding:10px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px #0002;
+}
+
+.desktop-nav{display:flex;align-items:center;gap:24px}
+.desktop-nav a{color:white;font-size:14px;font-weight:bold}
+.desktop-nav a:hover{color:var(--gold)}
+.nav-quote{background:var(--gold);color:var(--navy)!important;padding:10px 17px;border-radius:5px}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:29px;
+}
+
+/* SIDEBAR */
+
+.sidebar-overlay{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  z-index:1000;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+
+.sidebar-overlay.active{opacity:1;visibility:visible}
+
+.sidebar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:min(82%,390px);
+  height:100dvh;
+  background:var(--sidebar);
+  color:white;
+  z-index:1001;
+  transform:translateX(-105%);
+  transition:transform .35s ease;
+  display:flex;
+  flex-direction:column;
+  box-shadow:8px 0 35px #0005;
+}
+
+.sidebar.active{transform:translateX(0)}
+
+.sidebar-header{padding:17px 20px 20px;flex-shrink:0}
+
+.sidebar-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+
+.sidebar-actions{display:flex;align-items:center;gap:23px}
+
+.sidebar-action{
+  position:relative;
+  background:none;
+  border:none;
+  color:white;
+  font-size:24px;
+}
+
+.sidebar-action:hover{color:var(--gold)}
+
+.notification-dot{
+  position:absolute;
+  top:1px;
+  right:0;
+  width:8px;
+  height:8px;
+  background:var(--gold);
+  border-radius:50%;
+}
+
+.sidebar-welcome{color:#aaa5b0;font-size:14px;margin-top:16px}
+.sidebar-title{font-size:23px;font-weight:600;line-height:1.4}
+.sidebar-slogan{color:var(--gold);font-size:13px}
+
+.sidebar-content{
+  flex:1;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:0 18px;
+  scrollbar-width:thin;
+}
+
+.sidebar-content::-webkit-scrollbar{width:4px}
+.sidebar-content::-webkit-scrollbar-thumb{background:#49424f}
+
+.sidebar-link{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  min-height:76px;
+  border-bottom:1px solid #38343e;
+  color:white;
+  padding:12px 5px;
+  transition:.2s;
+}
+
+.sidebar-link:hover,.sidebar-link.active{color:var(--gold)}
+.sidebar-icon{width:43px;flex-shrink:0;text-align:center;font-size:24px}
+.sidebar-link-text{flex:1;font-size:15px;font-weight:500}
+.sidebar-arrow{color:var(--gold);font-size:23px}
+
+.sidebar-bottom{
+  background:#08070c;
+  padding:16px 22px;
+  flex-shrink:0;
+}
+
+.support-link{display:flex;align-items:center;gap:18px;color:white}
+
+/* PANELS */
+
+.side-panel{
+  position:fixed;
+  top:0;
+  right:0;
+  width:min(85%,350px);
+  height:100dvh;
+  background:white;
+  color:var(--navy);
+  z-index:1100;
+  padding:25px;
+  transform:translateX(110%);
+  transition:.3s;
+  box-shadow:-5px 0 30px #0002;
+  overflow-y:auto;
+}
+
+.side-panel.active{transform:translateX(0)}
+
+.panel-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  padding-bottom:17px;
+  margin-bottom:20px;
+}
+
+.panel-heading h3{font-size:20px}
+
+.panel-close{
+  background:none;
+  border:none;
+  color:var(--navy);
+  font-size:27px;
+}
+
+.panel-item{padding:17px 0;border-bottom:1px solid #eee}
+.panel-item strong{display:block;font-size:15px}
+.panel-item p{font-size:13px;color:var(--muted)}
+
+.empty-notifications{text-align:center;padding:70px 10px;color:var(--muted)}
+.empty-notifications span{display:block;font-size:45px}
+
+/* HERO */
+
+.hero{
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  padding:80px 8%;
+  color:white;
+  background:
+    linear-gradient(90deg,#05142bf2,#05142b66),
+    url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=85");
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-content{max-width:680px}
+.hero-tag{color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.13;margin:22px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#e0e7f1;font-size:17px;max-width:550px;margin-bottom:32px}
+
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  padding:14px 25px;
+  border-radius:5px;
+  font-weight:bold;
+  border:1px solid var(--gold);
+  transition:.3s;
+}
+
+.btn:hover{background:white;transform:translateY(-3px)}
+.btn-outline{background:transparent;border-color:white;color:white;margin-left:10px}
+
+/* SECTIONS */
+
+section{padding:85px 8%}
+
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading small,.about-text small{color:#b58312;font-weight:bold;letter-spacing:2px}
+.section-heading h2,.about-text h2{color:var(--navy);font-size:35px;line-height:1.3;margin:12px 0}
+.section-heading p{color:var(--muted)}
+
+/* ABOUT */
+
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.about-image{width:100%;min-height:380px;object-fit:cover;border-radius:12px}
+.about-text p{color:var(--muted);margin:15px 0}
+.about-points{margin:22px 0}
+.about-points div{margin:10px 0;font-weight:600;color:var(--navy)}
+.about-points span{color:#c18e20;margin-right:9px}
+
+/* SERVICES */
+
+.services{background:var(--light)}
+
+.service-grid,.product-grid,.project-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.service-card{
+  background:white;
+  padding:32px 25px;
+  border-radius:10px;
+  box-shadow:0 5px 25px #00008;
+  border-bottom:3px solid transparent;
+  transition:.3s;
+}
+
+.service-card:hover{transform:translateY(-7px);border-color:var(--gold)}
+.service-icon{font-size:32px;margin-bottom:15px}
+.service-card h3,.product-info h3{color:var(--navy);margin-bottom:10px}
+.service-card p,.product-info p{color:var(--muted);font-size:14px}
+
+/* PRODUCTS */
+
+.product-card{
+  background:white;
+  border:1px solid #e8edf3;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.product-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px #0002}
+.product-card img{width:100%;height:220px;object-fit:cover}
+.product-info{padding:22px}
+
+/* WHY US */
+
+.why-us{background:var(--navy);color:white}
+.why-us .section-heading h2{color:white}
+.why-us .section-heading p{color:#bdc9da}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  text-align:center;
+}
+
+.why-card{padding:20px 10px}
+.why-card div{font-size:36px;color:var(--gold)}
+.why-card h3{margin-bottom:8px}
+.why-card p{font-size:13px;color:#bdc9da}
+
+/* PROJECTS */
+
+.project-grid img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+/* CTA */
+
+.cta{
+  background:linear-gradient(#071d40ed,#071d40ed),
+  url("https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1500&q=85");
+  background-size:cover;
+  color:white;
+  text-align:center;
+}
+
+.cta h2{font-size:38px;margin-bottom:15px}
+.cta p{color:#d1dbea;margin-bottom:27px}
+
+/* CONTACT */
+
+.contact{background:var(--light)}
+
+.contact-container{
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:35px;
+  border-radius:12px;
+  box-shadow:0 5px 30px #0001;
+}
+
+.contact-container>p{text-align:center;color:var(--muted);margin-bottom:25px}
+
+.contact-form{display:grid;gap:17px}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea{
+  width:100%;
+  padding:15px;
+  border:1px solid #dce2ea;
+  border-radius:5px;
+  outline:none;
+  font-size:14px;
+  font-family:inherit;
+  background:white;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus{border-color:var(--gold)}
+
+.contact-form textarea{resize:vertical;min-height:120px}
+.contact-form button{width:100%;font-size:15px}
+
+/* FOOTER */
+
+footer{background:#05152d;color:white;padding:55px 8% 20px}
+
+.footer-content{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:35px;
+}
+
+footer h3{color:var(--gold);margin-bottom:15px}
+footer p,footer a{color:#bac5d6;font-size:14px}
+footer a{display:block;margin:9px 0}
+footer a:hover{color:var(--gold)}
+
+.footer-bottom{
+  border-top:1px solid #263b58;
+  padding-top:20px;
+  text-align:center;
+  font-size:13px;
+  color:#9baac0;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:57px;
+  height:57px;
+  border-radius:50%;
+  background:#25d366;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:29px;
+  z-index:999;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  header{padding:10px 5%}
+  .desktop-nav{gap:12px}
+  .desktop-nav a{font-size:12px}
+  .service-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+  .desktop-nav{display:none}
+  .menu-btn{display:block}
+  .header-logo{width:155px;height:57px}
+  .hero{min-height:550px;padding:65px 6%}
+  .hero h1{font-size:43px}
+  .about{grid-template-columns:1fr;gap:30px}
+  .service-grid,.product-grid,.project-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-content{grid-template-columns:1fr;gap:25px}
+  section{padding:65px 6%}
+  .contact-container{padding:22px}
+  .cta h2{font-size:29px}
+  .btn-outline{margin:12px 0 0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<a href="#home">
+<img src="logo.jpg" class="logo-image header-logo" alt="Tunmise Solar Empire Logo">
+</a>
+
+<nav class="desktop-nav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#products">Products</a>
+<a href="#projects">Projects</a>
+<a href="#contact" class="nav-quote">Get a Quote</a>
+</nav>
+
+<button class="menu-btn" onclick="openSidebar()" aria-label="Open menu">☰</button>
+
+</header>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sidebar-header">
+
+<div class="sidebar-top">
+
+<span style="color:#aaa5b0;font-size:13px">TUNMISE SOLAR™ EMPIRE</span>
+
+<div class="sidebar-actions">
+
+<button class="sidebar-action" onclick="openPanel('notifications')" aria-label="Notifications">
+🔔
+<span class="notification-dot"></span>
+</button>
+
+<button class="sidebar-action" onclick="openPanel('settings')" aria-label="Settings">⚙</button>
+
+</div>
+</div>
+
+<img src="logo.jpg" class="logo-image sidebar-logo" alt="Tunmise Solar Empire Logo">
+
+<div class="sidebar-welcome">Welcome</div>
+<div class="sidebar-title">Tunmise Solar Empire</div>
+<div class="sidebar-slogan">Light Up Your World</div>
+
+</div>
+
+<div class="sidebar-content">
+
+<a href="#home" class="sidebar-link active" onclick="navigateMenu(this)">
+<span class="sidebar-icon">⌂</span>
+<span class="sidebar-link-text">Home</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+<a href="#about" class="sidebar-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">♙</span>
+<span class="sidebar-link-text">About Us</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+<a href="#services" class="sidebar-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">☀</span>
+<span class="sidebar-link-text">Solar Services</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+<a href="#products" class="sidebar-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">▣</span>
+<span class="sidebar-link-text">Solar Products</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+<a href="#projects" class="sidebar-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">▧</span>
+<span class="sidebar-link-text">Our Projects</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+<a href="#contact" class="sidebar-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">▤</span>
+<span class="sidebar-link-text">Request a Quote</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+<a href="#contact" class="sidebar-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">☎</span>
+<span class="sidebar-link-text">Contact Us</span>
+<span class="sidebar-arrow">›</span>
+</a>
+
+</div>
+
+<div class="sidebar-bottom">
+<a href="#contact" class="support-link" onclick="navigateMenu(this)">
+<span class="sidebar-icon">♧</span>
+<span>Customer Support</span>
+</a>
+</div>
+
+</aside>
+
+<!-- NOTIFICATIONS -->
+
+<div class="side-panel" id="notifications">
+
+<div class="panel-heading">
+<h3>Notifications</h3>
+<button class="panel-close" onclick="closePanel()">‹</button>
+</div>
+
+<div class="empty-notifications">
+<span>🔔</span>
+<strong>You're all caught up!</strong>
+<p>No new notifications at the moment.</p>
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div class="side-panel" id="settings">
+
+<div class="panel-heading">
+<h3>Settings</h3>
+<button class="panel-close" onclick="closePanel()">‹</button>
+</div>
+
+<div class="panel-item">
+<strong>Website Appearance</strong>
+<p>Premium navy blue and gold theme.</p>
+</div>
+
+<div class="panel-item">
+<strong>Language</strong>
+<p>English</p>
+</div>
+
+<div class="panel-item">
+<strong>Company Information</strong>
+<p>Tunmise Solar™ Empire</p>
+</div>
+
+<div class="panel-item">
+<strong>Brand Slogan</strong>
+<p>Light Up Your World</p>
+</div>
+
+<div class="panel-item">
+<strong>Website Version</strong>
+<p>Version 1.0</p>
+</div>
+
+</div>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-tag">TUNMISE SOLAR™ EMPIRE</div>
+
+<h1>Light Up Your World With <span>Solar Energy.</span></h1>
+
+<p>
+Discover dependable and modern solar energy solutions
+for your home and business. We provide solar installations,
+inverters, batteries and complete energy solutions.
+</p>
+
+<a href="#contact" class="btn">Request a Quote</a>
+<a href="#services" class="btn btn-outline">Explore Services</a>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="about">
+
+<img class="about-image"
+src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=85"
+alt="Solar energy">
+
+<div class="about-text">
+
+<small>ABOUT OUR COMPANY</small>
+
+<h2>Welcome to Tunmise Solar™ Empire</h2>
+
+<p>
+Tunmise Solar Empire is dedicated to providing modern
+and dependable solar energy solutions for homes,
+businesses and organisations.
+</p>
+
+<p>
+We offer solar panel installation, inverter systems,
+battery storage, electrical services and maintenance.
+</p>
+
+<div class="about-points">
+<div><span>✓</span> Solar energy solutions</div>
+<div><span>✓</span> Professional installation</div>
+<div><span>✓</span> Customer support</div>
+<div><span>✓</span> Maintenance and repairs</div>
+</div>
+
+<a href="#contact" class="btn">Contact Us</a>
+
+</div>
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+<div class="section-heading">
+<small>WHAT WE OFFER</small>
+<h2>Our Services</h2>
+<p>Complete energy solutions designed around your needs.</p>
+</div>
+
+<div class="service-grid">
+
+<div class="service-card">
+<div class="service-icon">☀️</div>
+<h3>Solar Installation</h3>
+<p>Professional solar panel installation and complete solar power system setup.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🔋</div>
+<h3>Inverter & Battery Systems</h3>
+<p>Inverter and battery installations for reliable backup electricity.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">⚡</div>
+<h3>Electrical Solutions</h3>
+<p>Electrical installations and power system solutions.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🛠️</div>
+<h3>Maintenance & Repairs</h3>
+<p>Solar system inspection, maintenance, troubleshooting and repairs.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏢</div>
+<h3>Commercial Solar</h3>
+<p>Solar energy solutions for offices, shops and commercial buildings.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">💡</div>
+<h3>Energy Consultation</h3>
+<p>Guidance on selecting suitable solar systems based on your energy requirements.</p>
+</div>
+
+</div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+
+<div class="section-heading">
+<small>QUALITY EQUIPMENT</small>
+<h2>Our Products</h2>
+<p>Explore our range of solar energy equipment.</p>
+</div>
+
+<div class="product-grid">
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=85" alt="Solar panels">
+<div class="product-info">
+<h3>Solar Panels</h3>
+<p>Solar panels for generating clean and renewable electricity.</p>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=800&q=85" alt="Solar batteries">
+<div class="product-info">
+<h3>Solar Batteries</h3>
+<p>Battery storage solutions for dependable backup power.</p>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=85" alt="Inverters">
+<div class="product-info">
+<h3>Inverters</h3>
+<p>Inverter systems for converting and managing electrical power.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-us">
+
+<div class="section-heading">
+<small>WHY TUNMISE SOLAR EMPIRE</small>
+<h2>Why Choose Us?</h2>
+<p>Committed to helping you enjoy dependable energy.</p>
+</div>
+
+<div class="why-grid">
+
+<div class="why-card">
+<div>☀️</div>
+<h3>Modern Solutions</h3>
+<p>Energy solutions designed for today's power needs.</p>
+</div>
+
+<div class="why-card">
+<div>✓</div>
+<h3>Quality Products</h3>
+<p>Energy equipment selected with quality in mind.</p>
+</div>
+
+<div class="why-card">
+<div>🛠️</div>
+<h3>Expert Support</h3>
+<p>Installation and technical assistance.</p>
+</div>
+
+<div class="why-card">
+<div>🤝</div>
+<h3>Customer Focus</h3>
+<p>Solutions based on customer requirements.</p>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="section-heading">
+<small>OUR WORK</small>
+<h2>Our Projects</h2>
+<p>A glimpse of solar energy installations and solutions.</p>
+</div>
+
+<div class="project-grid">
+<img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=900&q=85" alt="Solar installation">
+<img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Solar energy project">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Solar panels">
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Ready to Power Your Future?</h2>
+
+<p>
+Let's help you find the right solar energy solution
+for your home or business.
+</p>
+
+<a href="#contact" class="btn">Request a Free Quote</a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<div class="section-heading">
+<small>GET IN TOUCH</small>
+<h2>Request a Quote</h2>
+<p>Tell us what you need and let's discuss your energy requirements.</p>
+</div>
+
+<div class="contact-container">
+
+<p>Complete the form below to prepare your enquiry.</p>
+
+<form class="contact-form" id="quoteForm">
+
+<input type="text" id="customerName" placeholder="Your full name" required>
+
+<input type="tel" id="customerPhone" placeholder="Your phone number" required>
+
+<input type="email" id="customerEmail" placeholder="Your email address">
+
+<select id="service" required>
+<option value="">Select a service</option>
+<option>Solar panel installation</option>
+<option>Inverter installation</option>
+<option>Battery installation</option>
+<option>Solar equipment purchase</option>
+<option>Maintenance and repairs</option>
+<option>Commercial solar solutions</option>
+<option>Energy consultation</option>
+<option>Other enquiry</option>
+</select>
+
+<textarea id="customerMessage" placeholder="Describe what you need..." required></textarea>
+
+<button type="submit" class="btn">Submit Enquiry via WhatsApp</button>
+
+</form>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-content">
+
+<div>
+
+<img src="logo.jpg" class="logo-image footer-logo" alt="Tunmise Solar Empire Logo">
+
+<p>
+Light Up Your World.
+
+Providing solar energy solutions
+for a brighter and more sustainable future.
+</p>
+
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Our Services</a>
+<a href="#products">Our Products</a>
+<a href="#projects">Our Projects</a>
+</div>
+
+<div>
+<h3>Our Services</h3>
+<a href="#services">Solar Installation</a>
+<a href="#services">Inverter Systems</a>
+<a href="#services">Battery Solutions</a>
+<a href="#services">Maintenance & Repairs</a>
+<a href="#contact">Contact Us</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© <span id="year"></span> Tunmise Solar™ Empire. All Rights Reserved.
+<br>Light Up Your World.
+</div>
+
+</footer>
+
+<a href="#contact" class="whatsapp" aria-label="WhatsApp">✆</a>
+
+<script>
+
+/* COPYRIGHT */
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+/* SIDEBAR */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("sidebarOverlay");
+
+function openSidebar(){
+  closePanel();
+  sidebar.classList.add("active");
+  overlay.classList.add("active");
+  document.body.classList.add("menu-open");
+}
+
+function closeSidebar(){
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+  document.body.classList.remove("menu-open");
+}
+
+function navigateMenu(element){
+  document.querySelectorAll(".sidebar-link").forEach(link=>{
+    link.classList.remove("active");
+  });
+
+  if(element.classList.contains("sidebar-link")){
+    element.classList.add("active");
+  }
+
+  closeSidebar();
+}
+
+/* SETTINGS AND NOTIFICATIONS */
+
+function openPanel(name){
+  closeSidebar();
+  closePanel();
+  document.getElementById(name).classList.add("active");
+}
+
+function closePanel(){
+  document.querySelectorAll(".side-panel").forEach(panel=>{
+    panel.classList.remove("active");
+  });
+}
+
+/* SWIPE GESTURES */
+
+let startX=0;
+let startY=0;
+let currentX=0;
+let currentY=0;
+let gestureStarted=false;
+
+document.addEventListener("touchstart",function(e){
+
+  if(document.querySelector(".side-panel.active"))return;
+
+  startX=e.touches[0].clientX;
+  startY=e.touches[0].clientY;
+  currentX=startX;
+  currentY=startY;
+  gestureStarted=true;
+
+},{passive:true});
+
+document.addEventListener("touchmove",function(e){
+
+  if(!gestureStarted)return;
+
+  currentX=e.touches[0].clientX;
+  currentY=e.touches[0].clientY;
+
+},{passive:true});
+
+document.addEventListener("touchend",function(){
+
+  if(!gestureStarted)return;
+
+  const dx=currentX-startX;
+  const dy=currentY-startY;
+
+  if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.3){
+
+    if(!sidebar.classList.contains("active")){
+      if(startX<35 && dx>0)openSidebar();
+    }else{
+      if(dx<0)closeSidebar();
+    }
+
+  }
+
+  gestureStarted=false;
+
+},{passive:true});
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    closeSidebar();
+    closePanel();
+  }
+});
+
+/* WHATSAPP QUOTATION */
+
+/* Enter the company WhatsApp number below.
+   Example: 2348012345678
+   No plus sign or spaces. */
+
+const WHATSAPP_NUMBER = "";
+
+document.getElementById("quoteForm").addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const email=document.getElementById("customerEmail").value.trim();
+  const service=document.getElementById("service").value;
+  const message=document.getElementById("customerMessage").value.trim();
+
+  if(!name || !phone || !service || !message){
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  if(!WHATSAPP_NUMBER){
+    alert("The company WhatsApp number has not been configured yet.");
+    return;
+  }
+
+  const enquiry=`
+NEW ENQUIRY - TUNMISE SOLAR EMPIRE
+
+Customer Name: ${name}
+Phone Number: ${phone}
+Email: ${email || "Not provided"}
+
+Service Required: ${service}
+
+Message:
+${message}
+`;
+
+  const url="https://wa.me/"+WHATSAPP_NUMBER+
+  "?text="+encodeURIComponent(enquiry);
+
+  window.open(url,"_blank");
+
+});
+
+</script>
+
+</body>
+</html>
